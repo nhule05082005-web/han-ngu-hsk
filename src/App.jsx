@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { appendExtraLessons } from './extraLessons';
 import {
   BookOpen,
   Volume2,
@@ -705,6 +706,9 @@ const HSK_DATA = [
     ]
   }
 ];
+
+// Bổ sung giáo trình HSK 1–3 và bài đọc văn hóa theo từng chủ đề.
+appendExtraLessons(HSK_DATA);
 
 // ==========================================
 // DỮ LIỆU PHÁT ÂM (PINYIN LAB)
@@ -1880,7 +1884,7 @@ export default function App() {
                             <th className="py-3.5 px-4">Chữ Hán</th>
                             <th className="py-3.5 px-4">Pinyin</th>
                             <th className="py-3.5 px-4">Loại từ</th>
-                            <th className="py-3.5 px-4">Nghĩa tiếng Việt</th>
+                            <th className="py-3.5 px-4">Nghĩa tiếng Việt / English</th>
                             <th className="py-3.5 px-4 text-center">Nghe</th>
                             <th className="py-3.5 px-4 text-center">Đã thuộc</th>
                           </tr>
@@ -1902,7 +1906,8 @@ export default function App() {
                                   </span>
                                 </td>
                                 <td className="py-4 px-4 text-sm text-slate-700 font-medium">
-                                  {word.meaning}
+                                  <div>{word.meaning}</div>
+                                  {word.english && <div className="text-xs text-slate-400 font-normal mt-1">{word.english}</div>}
                                 </td>
                                 <td className="py-4 px-4 text-center">
                                   <button
@@ -1979,9 +1984,10 @@ export default function App() {
                                 <div className="text-3xl font-bold mb-2">
                                   {card.pinyin}
                                 </div>
-                                <div className="text-xl font-medium text-white/95 mb-4">
+                                <div className="text-xl font-medium text-white/95 mb-1">
                                   {card.meaning}
                                 </div>
+                                {card.english && <div className="text-sm text-white/75 mb-4">{card.english}</div>}
                                 <button
                                   onClick={(e) => {
                                     e.stopPropagation();
